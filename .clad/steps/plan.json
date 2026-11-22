@@ -1,0 +1,204 @@
+{
+  "step": "plan",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Carried forward from plan-assets: signed out (is_authorized=false), so no AI-generated models, images, or Remote Service Gateway; all four meshes use the primitive backend; no image assets.",
+    "Carried forward: no background music (utility overlay; the brief names only chime, tick, pop). If sfx generation needs sign-in, TableTurnAudioController must stay null-safe and the build reports the missing sounds instead of faking them.",
+    "Skill viewport doctrine (content on a z=-110 plane, y -47..+25) is not applied: the brief anchors everything to a world-space table. Layout is in world cm with the camera start (wearer eyes) at the origin, floor at y=-120, table top at y=-45.",
+    "Me's score tag and timer-ring pose are offset 26 cm left of the near-edge centre so they do not collide with the control strip, which the brief puts at the near edge slightly right. Other seats' tags are centred on their edge.",
+    "Manifest note (not changed): every ui element uses container 'frame'. UIKit Frame adds about 4 cm margin per side, which would inflate a 14x7 tag to 22x15 and the control strip past 50 cm. The ui step should treat brief sizes as the full visible extent (minimal-margin, non-grabbable, non-following frame or plain backplate), with no billboard/follow behaviour since poses are fixed.",
+    "Manifest note (not changed): setScore/setTagState are listed only under scoreTagMe but apply to all four tags; they are planned as one module (TableTurnSeatTagsUI) taking a seat index 0..3.",
+    "ui_api adds methods beyond the manifest 'exposes' lists: getTurnLength, popScore, setTimerVisible, and flashRound takes a duration. Needed for test observability and brief behaviours.",
+    "Control strip row is about 44 cm wide at about 47 cm from the eyes, wider than the Specs field of view at that distance. Sizes and left-to-right order are from the brief; Next turn and the now chip sit at the right end together so the key pair stays in one glance.",
+    "Timer ring is planned upright (yaw only) per the brief. At Me's seat it is seen steeply from above; flagged as feel-unproven rather than changed.",
+    "Added Main.advanceTimeForTest(seconds) so LEAF can verify the 10 s amber and 0 s red states without 30 s of wall-clock waiting; it runs the same tick path as UpdateEvent."
+  ],
+  "retries": 0,
+  "tier": "interactive",
+  "theme": {
+    "style": "clean, minimal, flat emissive shapes with soft edges, no dark surfaces (additive display)",
+    "palette": "warm light tones: soft warm white, pale gold, light peach; amber for warning, bright coral red for time-up; pale cyan for selection outline",
+    "mood": "calm, unobtrusive, friendly"
+  },
+  "assets": [
+    { "type": "mesh", "name": "CardTable", "description": "Square card table at real size: a thin square top slab 90cm on each side with four slender straight legs at the corners, total height 75cm; plain pale warm-grey surfaces, light and faintly translucent so it reads as an obvious stand-in", "animate": "no", "rest": "upright", "target_size_cm": "90,75,90", "backend": "primitive" },
+    { "type": "mesh", "name": "SeatGlowStrip", "description": "Flat thin elongated glowing bar lying face-up, a long narrow rounded rectangle about sixteen times longer than it is wide, soft pale-gold emissive surface with gently feathered edges, evenly lit along its length", "animate": "no", "rest": "flat_on_surface", "target_size_cm": "80,0.5,5", "backend": "primitive" },
+    { "type": "mesh", "name": "TimerRing", "description": "Flat circular ring seen head-on, 12cm across with an open centre hole about two thirds of its diameter, thin even band, smooth soft warm-white emissive front face, clean simple silhouette for a countdown indicator", "animate": "no", "rest": "wall_mounted", "target_size_cm": "12,12,1", "backend": "primitive" },
+    { "type": "mesh", "name": "RoundDisc", "description": "Small flat circular disc seen head-on, 8cm across, thin coin-like profile with a smooth plain front face in soft warm white, slightly raised rim, simple clean badge silhouette", "animate": "no", "rest": "wall_mounted", "target_size_cm": "8,8,0.8", "backend": "primitive" },
+    { "type": "sfx", "name": "TimeUpChime", "description": "short two-note chime, bright soft bell tones, second note higher than the first, about 0.7 seconds, clear attack and gentle tail so its direction is easy to localize when played spatially" },
+    { "type": "sfx", "name": "RoundTick", "description": "single soft tick, gentle wooden click with a very short tail, quiet and unobtrusive, about 0.1 seconds" },
+    { "type": "sfx", "name": "ScorePop", "description": "small light pop, short rounded bubble-like blip, about 0.12 seconds, soft and friendly" },
+    { "type": "icon", "name": "undo", "description": "Undo button icon (step the turn back one seat)" },
+    { "type": "icon", "name": "remove", "description": "minus sign icon for the -1 score button" },
+    { "type": "icon", "name": "add", "description": "plus sign icon for the +1 score button" },
+    { "type": "icon", "name": "skip_next", "description": "next / advance icon for the Next turn button" },
+    { "type": "icon", "name": "play_arrow", "description": "start icon for the Start game button" },
+    { "type": "icon", "name": "timer", "description": "timer icon for the turn-length slider row and now chip" },
+    {
+      "type": "ui",
+      "name": "TableTurnUI",
+      "description": "All text and pinch surfaces for Table Turn: setup panel, near-edge control strip with now chip, four seat score tags, timer ring label, round counter label. Light text only, nothing dark. All surfaces face the wearer.",
+      "elements": [
+        { "element": "dialog", "name": "setupPanel", "description": "Pre-game setup panel at the near edge in the control strip's spot: title, turn-length slider 30 to 180 s in 15 s steps (default 60) with a live value readout, and a large Start game button with play icon. Visible only before the game; hides on Start game.", "labels": ["Table Turn", "Turn length", "180 s", "Start game"], "container": "frame", "exposes": ["showSetupPanel()", "hideSetupPanel()", "setTurnLength(seconds)"], "emits": ["onTurnLengthChanged", "onStartGame"] },
+        { "element": "button-row", "name": "controlStrip", "description": "Near-edge control strip, hidden until the game starts. Left to right: Undo (5x5 cm, undo icon), -1 (5x5 cm), +1 (8x6 cm), Next turn (10x6 cm, skip_next icon, the primary button). Big targets that highlight when aimed at.", "labels": ["Undo", "-1", "+1", "Next turn"], "container": "frame", "exposes": ["showControlStrip()", "hideControlStrip()"], "emits": ["onUndo", "onMinusOne", "onPlusOne", "onNextTurn"] },
+        { "element": "hud-panel", "name": "nowChip", "description": "Small chip right beside Next turn mirroring the timer state at all times: active player and time left. Tint follows state: normal warm white, amber at 10 s left, red with 'time' at zero, 'paused' while paused. Shows with the control strip.", "labels": ["now: Ava 0:24", "now: Ben 3:00", "now: Cal paused", "now: Ava time"], "container": "frame", "exposes": ["setNowChip(name, text, state)"] },
+        { "element": "hud-panel", "name": "scoreTagMe", "description": "Seat 1 (near edge) score tag, 14x7 cm, standing at the seat's table edge tilted back about 20 degrees toward the wearer: name on top, score big below. Dim (about 40 percent) unless active; bright outline while selected. Pinchable to select the seat for five seconds.", "labels": ["Me", "999"], "container": "frame", "exposes": ["setScore(seat, value)", "setTagState(seat, active, selected)"], "emits": ["onSeatTagPinched"] },
+        { "element": "hud-panel", "name": "scoreTagAva", "description": "Seat 2 (clockwise from Me, side seat) score tag, 14x7 cm, same layout and states as scoreTagMe, facing the wearer. Pinchable to select.", "labels": ["Ava", "999"], "container": "frame", "emits": ["onSeatTagPinched"] },
+        { "element": "hud-panel", "name": "scoreTagBen", "description": "Seat 3 (far edge) score tag, larger at 18x9 cm so it reads across the table, same layout and states as scoreTagMe, facing the wearer. Pinchable to select.", "labels": ["Ben", "999"], "container": "frame", "emits": ["onSeatTagPinched"] },
+        { "element": "hud-panel", "name": "scoreTagCal", "description": "Seat 4 (other side seat) score tag, 14x7 cm, same layout and states as scoreTagMe, facing the wearer. Pinchable to select.", "labels": ["Cal", "999"], "container": "frame", "emits": ["onSeatTagPinched"] },
+        { "element": "hud-panel", "name": "timerRingLabel", "description": "Text centred inside the 12 cm TimerRing mesh showing seconds left, or 'paused' / 'time'. Includes the pinch target covering the ring that toggles pause and resume. Colour follows state: warm white, amber with gentle pulse at 10 s, red at zero. Only at the active seat.", "labels": ["180", "paused", "time"], "container": "none", "exposes": ["setTimerDisplay(text, state)", "moveTimerToSeat(seat)"], "emits": ["onTimerPinched"] },
+        { "element": "hud-panel", "name": "roundCounterLabel", "description": "Text on the 8 cm RoundDisc mesh at the table centre, facing the wearer. Dim by default, brightens for two seconds when a new round starts.", "labels": ["Round 99"], "container": "none", "exposes": ["setRound(n)", "flashRound()"] }
+      ]
+    }
+  ],
+  "layout_frame": {
+    "space": "WORLD cm. All authored roots are parented at the scene root (local == world). Camera start = wearer eyes = (0,0,0), facing -Z, +X is the wearer's right.",
+    "floor_y": -120,
+    "table_top_y": -45,
+    "table_footprint": "x -45..+45, z -25..-115 (centre z=-70, near edge z=-25)",
+    "seats": "index 0 Me (near, z=-25), 1 Ava (wearer's left, x=-45), 2 Ben (far, z=-115), 3 Cal (wearer's right, x=+45). Clockwise seen from above.",
+    "rotation_convention": "rotation_deg is Editor-API degrees {x: pitch, y: yaw}. Panel front normal is +Z at identity. Negative pitch tilts the top away from the wearer (face turns upward toward the eyes). Positive yaw turns the face toward +X.",
+    "anchor_convention": "CardTable and SeatGlowStrip positions are the grounded base (min-Y) origin. All other entries are the visual CENTRE; if a primitive mesh comes out base-origin, offset it as a child under its authored root. TODO: verify with aabb_cm."
+  },
+  "seat_poses": [
+    { "seat": 0, "name": "Me",  "glow": { "position_cm": { "x": 0, "y": -45, "z": -28.5 },  "yaw_deg": 0 },  "tag_root": "SeatTagMe",  "tag_position_cm": { "x": -26, "y": -40.5, "z": -29 }, "tag_rotation_deg": { "x": -20, "y": 40 },  "timer_position_cm": { "x": -26, "y": -30, "z": -29 }, "timer_yaw_deg": 40 },
+    { "seat": 1, "name": "Ava", "glow": { "position_cm": { "x": -41.5, "y": -45, "z": -70 }, "yaw_deg": 90 }, "tag_root": "SeatTagAva", "tag_position_cm": { "x": -41, "y": -40.5, "z": -70 }, "tag_rotation_deg": { "x": -20, "y": 30 },  "timer_position_cm": { "x": -41, "y": -30, "z": -70 }, "timer_yaw_deg": 30 },
+    { "seat": 2, "name": "Ben", "glow": { "position_cm": { "x": 0, "y": -45, "z": -111.5 }, "yaw_deg": 0 },  "tag_root": "SeatTagBen", "tag_position_cm": { "x": 0, "y": -39.5, "z": -111 },  "tag_rotation_deg": { "x": -20, "y": 0 },   "timer_position_cm": { "x": 0, "y": -28, "z": -111 },  "timer_yaw_deg": 0 },
+    { "seat": 3, "name": "Cal", "glow": { "position_cm": { "x": 41.5, "y": -45, "z": -70 },  "yaw_deg": 90 }, "tag_root": "SeatTagCal", "tag_position_cm": { "x": 41, "y": -40.5, "z": -70 },  "tag_rotation_deg": { "x": -20, "y": -30 }, "timer_position_cm": { "x": 41, "y": -30, "z": -70 },  "timer_yaw_deg": -30 }
+  ],
+  "spatial_layout": [
+    { "name": "CardTable", "root": "CardTable", "position_cm": { "x": 0, "y": -120, "z": -70 }, "size_cm": { "x": 90, "y": 75, "z": 90 }, "rotation_deg": { "x": 0, "y": 0 }, "anchor": "base", "notes": "Stand-in table, keep obvious and light. Top face y=-45. Size anchor for everything else." },
+    { "name": "SeatGlowStrip", "root": "SeatGlow", "position_cm": { "x": 0, "y": -45, "z": -28.5 }, "size_cm": { "x": 80, "y": 0.5, "z": 5 }, "rotation_deg": { "x": 0, "y": 0 }, "anchor": "base", "relation": "on CardTable (80x5 footprint < 90x90)", "notes": "One strip, moved to seat_poses[active].glow; top face y=-44.5. Hidden before Start game. Pose shown is seat 0." },
+    { "name": "SeatTagMe", "root": "SeatTagMe", "module": "TableTurnSeatTagsUI", "position_cm": { "x": -26, "y": -40.5, "z": -29 }, "size_cm": { "x": 14, "y": 7, "z": 0.5 }, "rotation_deg": { "x": -20, "y": 40 }, "anchor": "centre", "relation": "on CardTable near edge (base y=-44, 0.5 above the glow); near ControlStrip (left of it, >= 3 cm clear)" },
+    { "name": "SeatTagAva", "root": "SeatTagAva", "module": "TableTurnSeatTagsUI", "position_cm": { "x": -41, "y": -40.5, "z": -70 }, "size_cm": { "x": 14, "y": 7, "z": 0.5 }, "rotation_deg": { "x": -20, "y": 30 }, "anchor": "centre", "relation": "on CardTable left edge; far from SeatTagCal" },
+    { "name": "SeatTagBen", "root": "SeatTagBen", "module": "TableTurnSeatTagsUI", "position_cm": { "x": 0, "y": -39.5, "z": -111 }, "size_cm": { "x": 18, "y": 9, "z": 0.5 }, "rotation_deg": { "x": -20, "y": 0 }, "anchor": "centre", "relation": "on CardTable far edge; far from SeatTagMe. Sight line from the eyes clears RoundDisc and ControlStrip." },
+    { "name": "SeatTagCal", "root": "SeatTagCal", "module": "TableTurnSeatTagsUI", "position_cm": { "x": 41, "y": -40.5, "z": -70 }, "size_cm": { "x": 14, "y": 7, "z": 0.5 }, "rotation_deg": { "x": -20, "y": -30 }, "anchor": "centre", "relation": "on CardTable right edge; far from SeatTagAva" },
+    { "name": "TimerRing", "root": "TimerRingRoot", "module": "TableTurnTableLabelsUI", "position_cm": { "x": -26, "y": -30, "z": -29 }, "size_cm": { "x": 12, "y": 12, "z": 1 }, "rotation_deg": { "x": 0, "y": 40 }, "anchor": "centre", "relation": "near active SeatTag (1 cm above its top edge)", "notes": "One root holding the TimerRing mesh child, the label text (lifted 0.6 cm in front of the mesh) and the pinch target TimerRingTarget. Moved to seat_poses[active].timer_position_cm / timer_yaw_deg. Hidden before Start game. Pose shown is seat 0." },
+    { "name": "RoundDisc", "root": "RoundDiscRoot", "module": "TableTurnTableLabelsUI", "position_cm": { "x": 0, "y": -41, "z": -70 }, "size_cm": { "x": 8, "y": 8, "z": 0.8 }, "rotation_deg": { "x": -20, "y": 0 }, "anchor": "centre", "relation": "on CardTable centre (base y=-45)", "notes": "Upright, tipped back 20 deg to face the wearer. Mesh child plus label text lifted 0.5 cm in front." },
+    { "name": "ControlStrip", "root": "ControlStripRoot", "module": "TableTurnControlStripUI", "position_cm": { "x": 14, "y": -36, "z": -28 }, "size_cm": { "x": 44, "y": 6, "z": 1 }, "rotation_deg": { "x": -45, "y": -25 }, "anchor": "centre", "relation": "near edge, right of centre, about 47 cm from the eyes, 9 cm above the table top", "notes": "Hidden until Start game. Children left to right (local x centre, size): BtnUndo (-19.5, 5x5), BtnMinusOne (-13, 5x5), BtnPlusOne (-5, 8x6), BtnNextTurn (5.5, 10x6), NowChip (17, 10x3). 1.5 cm gaps." },
+    { "name": "SetupPanel", "root": "SetupPanelRoot", "module": "TableTurnSetupUI", "position_cm": { "x": 14, "y": -36, "z": -28 }, "size_cm": { "x": 24, "y": 14, "z": 1 }, "rotation_deg": { "x": -45, "y": -25 }, "anchor": "centre", "relation": "same pose as ControlStrip (mutually exclusive, never co-visible)", "notes": "Visible at launch. Children: title, TurnLengthSlider with value readout, BtnStartGame (about 14x5)." },
+    { "name": "SeatAudioAnchor", "root": "SeatAudioAnchor", "position_cm": { "x": 0, "y": -40, "z": -25 }, "size_cm": { "x": 0, "y": 0, "z": 0 }, "anchor": "centre", "notes": "Empty object with the spatial AudioComponent for TimeUpChime; moved to the active seat's tag position on each turn change." }
+  ],
+  "interactables": [
+    { "name": "BtnStartGame", "parent": "SetupPanelRoot", "kind": "UIKit button" },
+    { "name": "TurnLengthSlider", "parent": "SetupPanelRoot", "kind": "UIKit slider, 30..180 step 15, default 60" },
+    { "name": "BtnUndo", "parent": "ControlStripRoot", "kind": "UIKit button" },
+    { "name": "BtnMinusOne", "parent": "ControlStripRoot", "kind": "UIKit button" },
+    { "name": "BtnPlusOne", "parent": "ControlStripRoot", "kind": "UIKit button" },
+    { "name": "BtnNextTurn", "parent": "ControlStripRoot", "kind": "UIKit button" },
+    { "name": "SeatTagMe", "kind": "InteractionKit Interactable + collider covering the whole tag" },
+    { "name": "SeatTagAva", "kind": "InteractionKit Interactable + collider covering the whole tag" },
+    { "name": "SeatTagBen", "kind": "InteractionKit Interactable + collider covering the whole tag" },
+    { "name": "SeatTagCal", "kind": "InteractionKit Interactable + collider covering the whole tag" },
+    { "name": "TimerRingTarget", "parent": "TimerRingRoot", "kind": "InteractionKit Interactable + 12x12 collider" }
+  ],
+  "script_plan": {
+    "experience_name": "TableTurn",
+    "main_root": "TableTurnRoot",
+    "build_order": "Basic flow first (State, Main, Setup, ControlStrip, glow/ring move, criteria 1, 2, 4), then scoring and seat selection (criterion 3), then timer states, pulse, audio, round flash (criterion 5).",
+    "files": [
+      "Assets/Scripts/TableTurnMain.ts",
+      "Assets/Scripts/TableTurnState.ts",
+      "Assets/Scripts/TableTurnSceneContracts.ts",
+      "Assets/Scripts/TableTurnSeatVisuals.ts",
+      "Assets/Scripts/TableTurnAudioController.ts",
+      "Assets/Scripts/TableTurnSetupUI.ts",
+      "Assets/Scripts/TableTurnControlStripUI.ts",
+      "Assets/Scripts/TableTurnSeatTagsUI.ts",
+      "Assets/Scripts/TableTurnTableLabelsUI.ts"
+    ],
+    "ownership": {
+      "TableTurnMain.ts": "@component on TableTurnRoot. Sole owner of the TableTurnState instance; ticks it on UpdateEvent, subscribes to UI events, pushes state to UI/visuals/audio after every change. Public test surface below.",
+      "TableTurnState.ts": "Plain class, no scene access. phase ('setup'|'playing'), activeSeat 0..3, selectedSeat (number|null) with 5 s expiry, round (starts 1), scores[4], turnLengthSec, secondsLeft, paused, timerState. Methods: setTurnLength, start, nextTurn, undo, addScore(delta), selectSeat, togglePause, tick(dt). Returns change flags (roundStarted, timeUpReached) so Main fires tick/chime exactly once.",
+      "TableTurnSceneContracts.ts": "Constants only: seat names [Me, Ava, Ben, Cal], seat_poses table, authored root and interactable names, asset paths.",
+      "TableTurnSeatVisuals.ts": "Plain class given refs by Main. Moves/shows SeatGlow at the active seat, tints the TimerRing mesh (normal/amber/red/paused) and pulses the mesh child's scale when amber, brightens the RoundDisc mesh for the flash window. Never touches TimerRingRoot's transform (TableLabelsUI owns it).",
+      "TableTurnAudioController.ts": "Plain class. playScorePop(), playRoundTick(), playTimeUpChime(worldPos) which moves SeatAudioAnchor then plays spatially. Null-safe when a track is unwired.",
+      "TableTurnSetupUI.ts": "UI @component on SetupPanelRoot. Passive view.",
+      "TableTurnControlStripUI.ts": "UI @component on ControlStripRoot, includes NowChip. Passive view.",
+      "TableTurnSeatTagsUI.ts": "UI @component owning four roots: SeatTagMe, SeatTagAva, SeatTagBen, SeatTagCal. Passive view; dim 40 percent / bright / selected outline.",
+      "TableTurnTableLabelsUI.ts": "UI @component owning two roots: TimerRingRoot (label, pinch target, root pose per seat) and RoundDiscRoot (label). Passive view."
+    },
+    "rules": {
+      "next_turn": "activeSeat = (activeSeat+1)%4; if it becomes 0, round++ and roundStarted. secondsLeft = turnLengthSec, paused=false, selection cleared.",
+      "undo": "No-op at round 1 seat 0. Otherwise activeSeat = (activeSeat+3)%4; if the previous active seat was 0, round--. Timer restarts at full length, unpaused. Scores unchanged.",
+      "score": "+1/-1 apply to selectedSeat if set, else activeSeat. Scores may go negative (correction). Each change triggers popScore + ScorePop.",
+      "select": "Pinching a tag sets selectedSeat for seatSelectSec (5); re-pinch restarts the window; expiry in tick(dt) independent of pause.",
+      "timer": "Counts down only while playing and not paused; clamps at 0 and stays. timerState: 'paused' if paused, else 'red' if secondsLeft<=0, 'amber' if <=amberThresholdSec, else 'normal'. Pause pinch ignored at zero. Never auto-passes the turn.",
+      "display_text": "Ring: whole seconds left (ceil), 'paused', or 'time'. Now chip: 'now: <Name> m:ss' | 'now: <Name> paused' | 'now: <Name> time'. Round label: 'Round <n>'."
+    },
+    "main_public_api": [
+      "getState(): { phase: 'setup'|'playing'; activeSeat: number; selectedSeat: number|null; round: number; scores: number[]; turnLengthSec: number; secondsLeft: number; paused: boolean; timerState: 'normal'|'amber'|'red'|'paused'; chimeCount: number }",
+      "setTurnLengthSeconds(seconds: number): void  // setup phase only, clamps 30..180, snaps to 15, also updates the slider",
+      "advanceTimeForTest(seconds: number): void  // same path as the per-frame tick"
+    ],
+    "exposure_plan": {
+      "TableTurnMain.ts": "Settings: defaultTurnLengthSec (slider 30..180 step 15, 60), amberThresholdSec (10), seatSelectSec (5), roundFlashSec (2). References: the four UI modules, SeatGlow, TimerRing mesh, RoundDisc mesh, SeatAudioAnchor, three audio tracks.",
+      "TableTurnSeatTagsUI.ts": "Settings: dimOpacity (slider 0..1, 0.4), selectedOutlineColor (pale cyan).",
+      "TableTurnSeatVisuals (inputs live on Main)": "glowColor (pale gold), amberColor, redColor.",
+      "invariants_in_code": "four seats, seat names and order, clockwise direction, seat poses, slider range 30..180 step 15."
+    }
+  },
+  "ui_api": [
+    {
+      "path": "Assets/Scripts/TableTurnSetupUI.ts",
+      "class_name": "TableTurnSetupUI",
+      "roots": ["SetupPanelRoot"],
+      "public_methods": [
+        "showSetupPanel(): void",
+        "hideSetupPanel(): void",
+        "setTurnLength(seconds: number): void  // moves the slider and readout ('60 s') without emitting",
+        "getTurnLength(): number"
+      ],
+      "events": [
+        "onTurnLengthChanged: PublicApi<number>  // seconds, already snapped to 15",
+        "onStartGame: PublicApi<void>"
+      ]
+    },
+    {
+      "path": "Assets/Scripts/TableTurnControlStripUI.ts",
+      "class_name": "TableTurnControlStripUI",
+      "roots": ["ControlStripRoot"],
+      "public_methods": [
+        "showControlStrip(): void",
+        "hideControlStrip(): void  // hidden by default at start",
+        "setNowChip(name: string, text: string, state: 'normal'|'amber'|'red'|'paused'): void  // renders 'now: <name> <text>' tinted by state"
+      ],
+      "events": [
+        "onUndo: PublicApi<void>",
+        "onMinusOne: PublicApi<void>",
+        "onPlusOne: PublicApi<void>",
+        "onNextTurn: PublicApi<void>"
+      ]
+    },
+    {
+      "path": "Assets/Scripts/TableTurnSeatTagsUI.ts",
+      "class_name": "TableTurnSeatTagsUI",
+      "roots": ["SeatTagMe", "SeatTagAva", "SeatTagBen", "SeatTagCal"],
+      "public_methods": [
+        "setScore(seat: number, value: number): void",
+        "setTagState(seat: number, active: boolean, selected: boolean): void  // active = bright, else dimOpacity; selected = bright outline",
+        "popScore(seat: number): void  // brief scale pop on the score text"
+      ],
+      "events": [
+        "onSeatTagPinched: PublicApi<number>  // seat index 0..3"
+      ]
+    },
+    {
+      "path": "Assets/Scripts/TableTurnTableLabelsUI.ts",
+      "class_name": "TableTurnTableLabelsUI",
+      "roots": ["TimerRingRoot", "RoundDiscRoot"],
+      "public_methods": [
+        "setTimerVisible(visible: boolean): void  // hidden by default at start",
+        "moveTimerToSeat(seat: number): void  // sets TimerRingRoot world position and yaw from the seat pose table",
+        "setTimerDisplay(text: string, state: 'normal'|'amber'|'red'|'paused'): void",
+        "setRound(n: number): void  // 'Round <n>', dim by default",
+        "flashRound(durationSec: number): void  // bright for durationSec, then back to dim"
+      ],
+      "events": [
+        "onTimerPinched: PublicApi<void>"
+      ]
+    }
+  ],
+  "music_included": false
+}

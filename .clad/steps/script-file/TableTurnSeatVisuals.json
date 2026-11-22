@@ -1,0 +1,1 @@
+{"path": "Assets/Scripts/TableTurnSeatVisuals.ts", "role": "Plain class driving the SeatGlow show/move/tint, the TimerRing mesh tint and amber pulse, and the RoundDisc dim/bright flash", "inputs": [], "exports": ["TableTurnSeatVisuals", "TableTurnSeatVisualsRefs", "TableTurnSeatVisualsColors"], "concerns": "none"}

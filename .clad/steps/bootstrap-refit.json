@@ -1,0 +1,34 @@
+{
+  "step": "bootstrap-refit",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Colliders are runtime-created (TableTurnSeatTagsUI.ts:213, TableTurnTableLabelsUI.ts:217 via createComponent('Physics.ColliderComponent')); no wire-time box.size exists on any mesh instance, so the box.size pass was skipped. box_size_before/after are null for every mesh.",
+    "World size measured by walking the transform chain (build-mesh/tools/measure-world-aabb.ts plus a per-node local/world scale dump). All four chains carry exactly one x100: wrapper localScale [1,1,1], <Name>Mesh prefab root [100,100,100], Scenes/Scene0/geometry_0 [1,1,1], unit roots [1,1,1]. No wrapper-scale leak.",
+    "Local vertex extent x world scale equals aabb_cm exactly for all four: CardTable [90,75,90], SeatGlowStrip [80,0.5,5], TimerRing [12,12,1], RoundDisc [8,8,0.8]. The axis-aligned world boxes of TimerRing ([9.84,12,8.48]) and RoundDisc ([8,7.79,3.49]) differ from aabb_cm only because their unit roots are rotated by plan (TimerRingRoot yaw 40 for seat 0, RoundDiscRoot pitch -20); that is orientation, not drift.",
+    "GetBoundingBox includeChildren:true returned real, non-round boxes that agree with the transform-chain numbers and with the runtime bounds from QueryRuntimeSceneTool: CardTable x -45..45, y -120..-45, z -115..-25; SeatGlowStrip x -40..40, y -45..-44.5, z -31..-26; TimerRing x -30.92..-21.08, y -36..-24, z -33.24..-24.76; RoundDisc x -4..4, y -44.90..-37.10, z -71.74..-68.26. No fallback cube seen.",
+    "Foot-on-floor and support: CardTable base at y -120, top at y -45; SeatGlowStrip base sits exactly on the table top (y -45). TimerRing centre (-26,-30,-29) and RoundDisc centre (0,-41,-70) match the planned root positions.",
+    "CardTableTranslucent.mat override is still bound on CardTable/CardTableMesh/Scenes/Scene0/geometry_0; nothing was re-instantiated.",
+    "The first CaptureRuntimeViewTool call failed with not_found because it was given editor UUIDs; runtime uniqueIds differ. Retried with runtime ids and got a frame: table slab, legs and the round disc render at the expected relative sizes. The timer ring is not in that frame, so its visual was confirmed by bounds only (scripts hide it before Start game). SeatGlow is disabled at runtime, as the scripts intend.",
+    "No scene change was made, so no VirtualScene apply (applies_used 0) and no project save were issued by this step; Assets/Scene.scene is as bootstrap-scripts saved it."
+  ],
+  "retries": 1,
+  "applies_used": 0,
+  "refit": [
+    { "mesh": "CardTable", "drifted": false, "box_size_before": null, "box_size_after": null },
+    { "mesh": "SeatGlowStrip", "drifted": false, "box_size_before": null, "box_size_after": null },
+    { "mesh": "TimerRing", "drifted": false, "box_size_before": null, "box_size_after": null },
+    { "mesh": "RoundDisc", "drifted": false, "box_size_before": null, "box_size_after": null }
+  ],
+  "issues": [
+    {
+      "category": "audio",
+      "severity": "soft",
+      "detail": "Runtime log repeats the warning 'Audio Listener component has to be added to your scene for spatial audio to take effect. Try adding it to the object with Camera or Head!' (x96 in the tail window). No AudioListenerComponent is in the scene, so spatialised audio on SeatAudioAnchor will not be spatialised. Not a mesh or collider matter and not changed here.",
+      "responsible_step": "bootstrap-scripts"
+    }
+  ],
+  "mesh_defects": [],
+  "project_saved": false,
+  "runtime_log_status": "clean"
+}

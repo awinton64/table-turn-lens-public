@@ -1,0 +1,1 @@
+{"path": "<project>/Assets/Scripts/TableTurnAudioController.ts", "role": "Plain class owning the three one-shot SFX (non-spatial ScorePop and RoundTick on sfxHost, spatial TimeUpChime on seatAudioAnchor); refs passed in by TableTurnMain", "inputs": [], "exports": ["TableTurnAudioRefs", "TableTurnAudioController"], "concerns": "none"}

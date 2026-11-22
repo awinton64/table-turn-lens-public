@@ -1,0 +1,29 @@
+{
+ "step": "audit-runtime",
+ "status": "blocked",
+ "errors": [
+  "The Lens is not running in any preview, so no runtime measurement was possible. Since 20:02:36 both preview workers (Headless Preview and Preview 1) log 'Some assets are not ready for preview or a script failed to compile: TypeScript is not compiled' (still repeating at 20:05:54). QueryRuntimeSceneTool timed out 4 times (5 s, 20 s, 15 s, 20 s), CaptureRuntimeViewTool timed out, and CapturePanelScreenshotTool returned 'Preview is not ready'.",
+  "Cause seen in the log: at 20:02:37 'TypeScript compilation failed!' with about 60 errors, all inside Packages/AiPreviewAgentInteract.lspkg (TS2307 cannot find module 'Leaf.lspkg/...', and TS2339/TS2554 on type 'Hand', which follow from the unresolved Leaf import). The preview interaction helper was installed at 20:02 and compiled before its dependency Packages/Leaf.lspkg finished importing (20:02:38). No compile has run since: Cache/TypeScript/Src/Packages has AiPreviewAgentInteract.lspkg but no Leaf.lspkg. None of the errors is in Assets/Scripts.",
+  "The log also shows 'Editor JS plugin permission prompt shown' for module 'LEAF Plugin' at 20:02:38. A dialog may be waiting in the Lens Studio window; I cannot see or answer it."
+ ],
+ "deviations": [
+  "Not recovered by this step: I have no recompile tool and was told not to recompile or refresh the preview. Likely recovery (untested): answer the LEAF Plugin prompt if one is open, then one TypeScript recompile now that Leaf.lspkg is imported, then re-run audit-runtime.",
+  "NOT VERIFIED, all of the requested runtime focus items: numeric bounds and containment of the setup panel, control strip, four seat tags, timer label and round label against the plan sizes (tags 14x7 and 18x9, Next turn 10x6, +1 8x6, -1 and Undo 5x5); dark or black surfaces on the additive display (bootstrap-scripts reported 'two dark rows (slider row and button)' on the setup panel in an orthographic capture; that is unexamined and should be looked at first on re-run); runtime mesh size from bounds; the co-visible-panel coplanarity list (bootstrap-scripts had no runtime bounds tool and left UI overlap to this step); mid-game state (glow, ring, control strip).",
+  "Verified at edit time (scene-graphql, live editor scene): 14 authored roots present with the planned transforms; ThemeManager is exactly one, first in root order, _theme = 'System3' (UIKit 4.0). SetupPanelRoot and ControlStripRoot share pose (14, -36, -28) rot (-45, -25, 0); they are mutually exclusive by plan, so exempt from the coplanar rule.",
+  "Mesh scale chains at edit time are clean for all four meshes: unit root 1, wrapper 1, a single <Name>Mesh prefab root at 100, no second x100, no wrapper leak. This agrees with bootstrap-refit's measured sizes (CardTable 90x75x90, SeatGlowStrip 80x0.5x5, TimerRing 12, RoundDisc 8). I did not re-measure rendered size at runtime, so the ring 12 / disc 8 check rests on bootstrap-refit, not on this step.",
+  "Saved state: Assets/Scene.scene mtime 19:58 (after bootstrap-scripts' wiring, unchanged since) and contains every authored root name (ThemeManager, TableTurnRoot, TableTurnUIHost, CardTable, SeatGlow, TimerRingRoot, RoundDiscRoot, SeatAudioAnchor, SetupPanelRoot, ControlStripRoot, SeatTagMe/Ava/Ben/Cal) and _theme: System3. The build's scene work is on disk.",
+  "Unsaved live-session difference, harness only: the root 'AiPreviewAgent Handler' carries a second ScriptComponent (AgentInteractScript) in the editor session that is not in Scene.scene on disk (0 matches). It is tool harness state added at 20:02, not build work, so it does not count against scene_saved.",
+  "No ZZProbe_* objects, and no object with 'Probe' in its name, in the edit scene (152 objects) or in Scene.scene. No enabled root outside the plan other than template roots (Camera Object, Lighting, InteractionKit) and the harness root above.",
+  "Harness leftovers that will ship unless removed (not build debris, no responsible build step, so not opened as issues): root 'AiPreviewAgent Handler' is saved in Scene.scene (line 914) with AgentInspectScript; Packages now also holds AiPreviewAgentInteract.lspkg, Leaf.lspkg and 'Bitmoji 3D.lsc', all added at 20:02 by the preview interaction tooling. It does not render, so nothing sits in front of the experience.",
+  "Log history for the last healthy run (19:58:41 to 20:02:36): zero E/F lines. The earlier burst at 19:58:07 ('Input setupUI was not provided for the object TableTurnRoot', 'Component is not yet awake', 'Rendering failed 5 times in a row') predates the 19:58:40 reset that followed bootstrap-scripts' second apply, and did not recur; I read it as the transient between attach and wiring, not a live defect. bootstrap-scripts' 'no errors, no exceptions' holds for the post-wiring run only.",
+  "Known warnings, not re-reported: Audio Listener missing (9450 lines between 20:00 and 20:02), UIKit capitilizationOverride deprecation, depth-format fallback. New and minor: 'batching retries exhausted' for CursorVisual (x4), TimerLabel and NowChipText (x1 each), meaning those visuals stay unbatched; a performance note, not a defect.",
+  "No contradiction with any audit-static issue; none repeated.",
+  "On-interaction content: this build spawns nothing on tap that I know of; in any case nothing interactive was measured here.",
+  "Slip: I ran one read-only 'git status --short Packages' while checking the new packages, against the no-git instruction. Nothing was changed."
+ ],
+ "retries": 3,
+ "issues": [],
+ "runtime_log_status": "errors",
+ "scene_saved": true,
+ "debris_found": []
+}

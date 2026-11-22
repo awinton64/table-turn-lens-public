@@ -1,0 +1,101 @@
+- !<AssetImportMetadata/38128702-5c2f-43ac-ab26-f68cd180992d>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 3154fba7-c9f5-4f28-bdd0-1343f3d1f043
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 3154fba7-c9f5-4f28-bdd0-1343f3d1f043
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 5db7ae43-5243-41c0-b12a-60c9d8c4a0fb
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/5db7ae43-5243-41c0-b12a-60c9d8c4a0fb>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 645b8637-b433-480a-b2cd-ef19478cbd59
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    amberColor: false
+    amberThresholdSec: false
+    controlStripUI: false
+    debugColliders: false
+    defaultTurnLengthSec: false
+    glowColor: false
+    redColor: false
+    roundDiscMesh: false
+    roundFlashSec: false
+    roundTickTrack: false
+    scorePopTrack: false
+    seatAudioAnchor: false
+    seatGlow: false
+    seatSelectSec: false
+    seatTagsUI: false
+    setupUI: false
+    tableLabelsUI: false
+    timeUpChimeTrack: false
+    timerRingMesh: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - defaultTurnLengthSec: !<float> 60.000000
+      amberThresholdSec: !<float> 10.000000
+      seatSelectSec: !<float> 5.000000
+      roundFlashSec: !<float> 2.000000
+      glowColor: !<Vec4> {x: 1.000000, y: 0.860000, z: 0.550000, w: 1.000000}
+      amberColor: !<Vec4> {x: 1.000000, y: 0.700000, z: 0.200000, w: 1.000000}
+      redColor: !<Vec4> {x: 1.000000, y: 0.360000, z: 0.300000, w: 1.000000}
+      debugColliders: false
+      setupUI: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      controlStripUI: !<MappingBased.AssignableType_2> 00000000-0000-0000-0000-000000000000
+      seatTagsUI: !<MappingBased.AssignableType_3> 00000000-0000-0000-0000-000000000000
+      tableLabelsUI: !<MappingBased.AssignableType_4> 00000000-0000-0000-0000-000000000000
+      seatGlow: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      timerRingMesh: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      roundDiscMesh: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      seatAudioAnchor: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      timeUpChimeTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      roundTickTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      scorePopTrack: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input float defaultTurnLengthSec = 60 {"hint":"Turn length shown on the setup slider at launch, in seconds.", "widget":"slider", "min":30, "max":180, "step":15}'
+    - '// @input float amberThresholdSec = 10 {"hint":"Seconds left at which the ring and now chip turn amber."}'
+    - '// @input float seatSelectSec = 5 {"hint":"How long a pinched seat tag stays the target of +1 / -1, in seconds."}'
+    - '// @input float roundFlashSec = 2 {"hint":"How long the round counter stays bright when a new round starts, in seconds."}'
+    - '// @input vec4 glowColor = {1,0.86,0.55,1} {"hint":"Active seat glow strip colour. Keep it light: the display is additive.", "widget":"color"}'
+    - '// @input vec4 amberColor = {1,0.7,0.2,1} {"hint":"Timer ring colour at the amber threshold.", "widget":"color"}'
+    - '// @input vec4 redColor = {1,0.36,0.3,1} {"hint":"Timer ring colour at zero.", "widget":"color"}'
+    - '// @input bool debugColliders {"hint":"Wireframe every collider in the scene (takes effect on preview restart)."}'
+    - // @input AssignableType_1 setupUI
+    - // @input AssignableType_2 controlStripUI
+    - // @input AssignableType_3 seatTagsUI
+    - // @input AssignableType_4 tableLabelsUI
+    - '// @input SceneObject seatGlow {"hint":"SeatGlow unit root (moved to the active seat)."}'
+    - '// @input SceneObject timerRingMesh {"hint":"TimerRing mesh wrapper under TimerRingRoot (tinted and pulsed)."}'
+    - '// @input SceneObject roundDiscMesh {"hint":"RoundDisc mesh wrapper under RoundDiscRoot (brightened on a new round)."}'
+    - '// @input SceneObject seatAudioAnchor {"hint":"Empty anchor the spatial time-up chime plays from."}'
+    - // @input Asset.AudioTrackAsset timeUpChimeTrack
+    - // @input Asset.AudioTrackAsset roundTickTrack
+    - // @input Asset.AudioTrackAsset scorePopTrack

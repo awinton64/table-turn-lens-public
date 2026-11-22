@@ -1,0 +1,20 @@
+{
+  "step": "sfx",
+  "status": "success",
+  "errors": [],
+  "deviations": [
+    "TimeUpChime hand-rolled from two synth_voices.bell notes (G5 then C6) instead of the uiNotify preset: uiNotify is 1.4 s and stereo (reverb step), and the brief requires about 0.7 s and mono for spatial playback. No reverb, pan or chorus applied.",
+    "RoundTick built with transient_designer.designImpact (click + short tonal body) rather than a preset, to get a wooden character at 0.1 s; normalized to a -6 dB peak so it stays quiet.",
+    "ScorePop uses the uiPop preset (pitch +2) padded from 0.09 s to 0.12 s; normalized to a -3 dB peak.",
+    "All three rendered by one script (tempAssetGen/gen_sfx_table_turn.js) instead of one gen_sfx_<name>.js per sound.",
+    "references/step-result-protocol.md does not exist in the build-sfx skill (only asset-gen-preflight.md); this payload follows the field list in the step instructions and the shape of .clad/steps/init.json.",
+    "Verification is by measurement of the written files (channels, duration, peak, RMS, end sample). The sounds were not auditioned by ear."
+  ],
+  "retries": 0,
+  "rendered": [
+    { "name": "TimeUpChime", "path": "<project>/Assets/GeneratedSFX/TimeUpChime.wav", "duration_s": 0.7, "peak_db": -0.92 },
+    { "name": "RoundTick", "path": "<project>/Assets/GeneratedSFX/RoundTick.wav", "duration_s": 0.1, "peak_db": -6.02 },
+    { "name": "ScorePop", "path": "<project>/Assets/GeneratedSFX/ScorePop.wav", "duration_s": 0.12, "peak_db": -3.1 }
+  ],
+  "failed": []
+}

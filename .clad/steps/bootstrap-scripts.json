@@ -1,0 +1,80 @@
+{
+  "step": "bootstrap-scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "OPEN, needs a decision: the runtime log warns 'Audio Listener component has to be added to your scene for spatial audio to take effect' (x8). No AudioListenerComponent exists on the Camera Object, so the spatial time-up chime on SeatAudioAnchor will not be spatialised. Not added here: it is a change to the template Camera that is outside the wiring manifest. Fix is one AudioListenerComponent on 'Camera Object' (00000000-0000-0065-0000-000000000064).",
+    "OPEN, UI legibility (owned by the ui step, not changed): in the wearer-pose capture the SeatTagBen plate renders as a bright cream block and its 'Ben' / '0' text is pale on pale, barely readable. The other three tags and the setup panel are out of that frame, and the orthographic captures are too coarse to read text, so text legibility of the setup panel labels ('Start game', slider value) and of the other tags is NOT verified.",
+    "Wearer start pose: with the head level (camera at origin, identity rotation, vFOV 63.5 deg) the frame shows only SeatTagBen, the far part of the table top and the round disc at the bottom edge. SetupPanelRoot at (14, -36, -28) sits about 52 deg below the horizon by plan (table-anchored), so the wearer must look down to see the setup panel, SeatTagMe/Ava/Cal. I have no tool to pitch the preview camera, so those were confirmed only in two orthographic runtime captures (front and isometric), which show: one panel at the setup pose with two dark rows (slider row and button), four tag plates at the four table edges, the round disc at table centre, no second panel (control strip hidden), no glow strip and no timer ring (both hidden before Start game).",
+    "CardTable material fix done by the durable route: new asset Assets/Materials/CardTableTranslucent.mat (id d5fdea3f-08a3-4d73-95b0-8275f3de05cd, UnlitMaterialPreset, baseColor (0.86, 0.83, 0.78, 0.30), blendMode Normal, depthWrite false) assigned as mainMaterial on CardTable/CardTableMesh/Scenes/Scene0/geometry_0 (RenderMeshVisual 5e427003-867e-4c0c-96d5-f98eed79d408) as a prefab-instance override. The GLB sub-asset CardTablePaleWarmGrey was not edited. Captures confirm the table now reads translucent (legs and room visible through the top) and light. Caveats: the preset also brought Assets/Materials/unlit.graphShader; the material is unlit, so the table no longer takes scene lighting; if the mesh step re-instantiates CardTableMesh the override must be re-applied (one mainMaterial assignment).",
+    "Script order checked, no reorder needed: all four UI modules build in onAwake; TableTurnMain.onAwake touches no sibling script (state, ref validation, audio controller only) and first uses the UI modules in OnStartEvent, which fires after every onAwake. Root order is ThemeManager first, TableTurnRoot before the UI roots. Log confirms all four '[...UI] built' prints and no 'required @input not wired' print from Main.",
+    "Apply 1 doubled as attach + material: TableTurnMain was already compiled by the scripts step, so the bare attach, the material create/assign and (attempted) UI root inputs went in apply 1, then recompile, then apply 2 for all Main inputs. Total stays at 2.",
+    "VirtualScene modify does not accept a script class name as the component key ('components.TableTurnSeatTagsUI.x' fails with '#0 not found (only 0 of type)'), despite the tool description's example. 'components.ScriptComponent.x' and 'components.ScriptComponent#N.x' work. The 8 UI root inputs were re-sent that way in apply 2 and all bound.",
+    "blendMode on a material asset rejects a string in VirtualScene modify ('expects number, got string'); set with one scene-graphql setProperty ENUM (Editor.Assets.BlendMode, 'Normal'), read back as 1. depthWrite false went through apply 2.",
+    "The four script-component refs on Main were wired with scene-graphql setProperty REFERENCE (plain string UUID) and read back non-null, as were all SceneObject and AudioTrackAsset refs.",
+    "The wiring manifest was applied as written; audio tracks were referenced by path (@asset:GeneratedSFX/<name>.wav) because .virtual-scene.json does not serialise audio assets. Read-back shows three distinct non-null AudioTrackAsset UUIDs.",
+    "Placement: mesh unit roots measured once at edit time and match target_size_cm and the skeleton's runtime bounds exactly (CardTable 90x75x90, SeatGlow 80x0.5x5, TimerRing 12 cm at seat 0, RoundDisc 8 cm). UI roots (SetupPanelRoot, the four tags) return 'No valid bounds' at edit time because their visuals are built at runtime, and no runtime bounds tool is available to this step, so UI overlap/containment was judged from the captures only: tags and panel sit on or just above the table top inside its footprint, no visible clumping. Numeric UI bounds are left to audit-runtime.",
+    "Viewport: the table-anchored surfaces are outside the head-level view cone by plan (see the wearer start pose note). Recorded as a design fact, not as an escape of a z = -110 panel band, which this layout does not use.",
+    "The first CapturePanelScreenshotTool call reported 'saved' but wrote nothing because .clad/captures did not exist; the folder was created and the capture repeated.",
+    "Remaining log warnings are package or engine level: UIKit 'capitilizationOverride' deprecation (TextMeasurement.js) and a depth-format fallback. No errors, no exceptions.",
+    "Saved with model.project.save(). Assets/Scene.scene mtime 19:58 on 2026-11-21, contains TableTurnMain, CardTableTranslucent and the UI roots. No git commands, no publish, no device push."
+  ],
+  "retries": 0,
+  "applies_used": 2,
+  "wired_inputs": [
+    "TableTurnMain.setupUI -> TableTurnSetupUI 3951563b-b53c-4e09-a813-0085b4e387be (SetupPanelRoot)",
+    "TableTurnMain.controlStripUI -> TableTurnControlStripUI d79dbc0d-0550-4fbd-856a-e55ac2a82c28 (ControlStripRoot)",
+    "TableTurnMain.seatTagsUI -> TableTurnSeatTagsUI 0345c123-a3aa-4ee0-b61b-4f2f310ad2aa (TableTurnUIHost)",
+    "TableTurnMain.tableLabelsUI -> TableTurnTableLabelsUI 0c68cdb6-92f9-4fdb-a497-17e0bda4e8d4 (TableTurnUIHost)",
+    "TableTurnMain.seatGlow -> SeatGlow",
+    "TableTurnMain.timerRingMesh -> TimerRingRoot/TimerRing",
+    "TableTurnMain.roundDiscMesh -> RoundDiscRoot/RoundDisc",
+    "TableTurnMain.seatAudioAnchor -> SeatAudioAnchor",
+    "TableTurnMain.timeUpChimeTrack -> Assets/GeneratedSFX/TimeUpChime.wav",
+    "TableTurnMain.roundTickTrack -> Assets/GeneratedSFX/RoundTick.wav",
+    "TableTurnMain.scorePopTrack -> Assets/GeneratedSFX/ScorePop.wav",
+    "TableTurnMain.defaultTurnLengthSec = 60",
+    "TableTurnMain.amberThresholdSec = 10",
+    "TableTurnMain.seatSelectSec = 5",
+    "TableTurnMain.roundFlashSec = 2",
+    "TableTurnMain.glowColor = (1, 0.86, 0.55, 1)",
+    "TableTurnMain.amberColor = (1, 0.7, 0.2, 1)",
+    "TableTurnMain.redColor = (1, 0.36, 0.3, 1)",
+    "TableTurnMain.debugColliders = false",
+    "TableTurnSetupUI.setupPanelRoot -> SetupPanelRoot",
+    "TableTurnControlStripUI.controlStripRoot -> ControlStripRoot",
+    "TableTurnSeatTagsUI.seatTagMe -> SeatTagMe",
+    "TableTurnSeatTagsUI.seatTagAva -> SeatTagAva",
+    "TableTurnSeatTagsUI.seatTagBen -> SeatTagBen",
+    "TableTurnSeatTagsUI.seatTagCal -> SeatTagCal",
+    "TableTurnTableLabelsUI.timerRingRoot -> TimerRingRoot",
+    "TableTurnTableLabelsUI.roundDiscRoot -> RoundDiscRoot"
+  ],
+  "apply_errors": [
+    "apply 1: 8 modify errors '<ClassName>#0 not found (only 0 of type)' for the UI root inputs keyed by script class name (setupPanelRoot, controlStripRoot, seatTagMe/Ava/Ben/Cal, timerRingRoot, roundDiscRoot). Attach, material create and material assign landed (applied: 5). Re-sent in apply 2 with components.ScriptComponent[#N] paths; all bound.",
+    "apply 2: 'Type mismatch: property blendMode expects number, got string' on the CardTableTranslucent asset (applied: 24). Fixed with one scene-graphql setProperty ENUM; reads back 1 (Normal)."
+  ],
+  "placement": {
+    "overlaps": [],
+    "containment_violations": [],
+    "viewport_escapes": []
+  },
+  "placement_note": "Meshes measured numerically; UI surfaces judged from captures only (no edit-time bounds, no runtime bounds tool). Not a numeric verdict for UI.",
+  "synckit_hygiene": null,
+  "project_saved": true,
+  "created_roots": [],
+  "created_assets": [
+    "Assets/Materials/CardTableTranslucent.mat",
+    "Assets/Materials/unlit.graphShader"
+  ],
+  "main_component": {
+    "class_name": "TableTurnMain",
+    "scene_object": "TableTurnRoot",
+    "scene_object_id": "c396f1ac-a702-4cf0-9e03-4047443b169b",
+    "component_id": "e2d0f870-ed37-47cf-bf64-af2ed916ad8f"
+  },
+  "screenshot_paths": [
+    "<project>/.clad/captures/bootstrap-scripts-baseline.png"
+  ],
+  "runtime_log_status": "clean"
+}

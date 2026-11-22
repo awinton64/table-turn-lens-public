@@ -1,0 +1,47 @@
+- !<AssetImportMetadata/cf72fa5e-efa2-40fc-9b81-51dbda44e185>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 0669a4fc-94b0-4d4d-b9ee-fe6a8534ea9f
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 0669a4fc-94b0-4d4d-b9ee-fe6a8534ea9f
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> a3f5dc3a-5850-46bb-842e-a6929df12a83
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/a3f5dc3a-5850-46bb-842e-a6929df12a83>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 5e49c471-c00e-4076-92d0-7b15f0e1a9b1
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    controlStripRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - controlStripRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject controlStripRoot {"hint":"ControlStripRoot. Optional: falls back to this object, then a scene name search."}'

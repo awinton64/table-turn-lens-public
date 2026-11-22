@@ -1,0 +1,11 @@
+{"path": "<project>/Assets/Scripts/TableTurnTableLabelsUI.ts", "class_name": "TableTurnTableLabelsUI",
+ "public_methods": ["setTimerVisible(visible: boolean): void", "moveTimerToSeat(seat: number): void", "setTimerDisplay(text: string, state: 'normal'|'amber'|'red'|'paused'): void", "setRound(n: number): void", "flashRound(durationSec: number): void"],
+ "events": ["onTimerPinched: PublicApi<void>"],
+ "added_methods": [],
+ "inputs": [{"name": "timerRingRoot", "type": "SceneObject (@allowUndefined)", "purpose": "scene-authored TimerRingRoot; falls back to own object by name, then recursive scene name search"}, {"name": "roundDiscRoot", "type": "SceneObject (@allowUndefined)", "purpose": "scene-authored RoundDiscRoot; same fallback"}],
+ "roots": ["TimerRingRoot", "RoundDiscRoot"],
+ "created_children": ["TimerRingRoot/TimerLabel", "TimerRingRoot/TimerRingTarget", "RoundDiscRoot/RoundLabel"],
+ "icons_used": [], "text_only_fallbacks": [],
+ "attach_note": "Attach to any always-enabled SceneObject (either root is fine; roots are never disabled). Do NOT attach to a direct child of TimerRingRoot: setTimerVisible(false) disables every direct child, which would stop this component's UpdateEvent and freeze the round flash. Wire timerRingRoot / roundDiscRoot inputs when possible.",
+ "deviations": ["All three children (TimerLabel, TimerRingTarget, RoundLabel) are adopt-or-create by exact name, and the label local position is set to the +Z lift each run.", "Canvas (CanvasController.ensure) sits on the TimerLabel / RoundLabel objects together with the Text; it is wrapped in try/catch and treated as optional.", "Hover highlight is both alpha 1 and a 1.08 local scale on TimerLabel; hiding the timer clears the hover flag."],
+ "notes": "Not compiled or run (parent type-checks). Font sizes by fit rule: digits 123 (2.8 cm em), words 79 (1.8 cm em, 'paused' about 5.9 cm in the 8 cm hole), round 59.8 ('Round 99' about 6 cm). Unverified at runtime: a world-unit Canvas and a raw Text with layoutRect on the same SceneObject (no ScreenTransform); if the label fails to render, drop the Canvas. flashRound brightness is label-only; setRound does not alter it."}

@@ -1,0 +1,62 @@
+- !<AssetImportMetadata/df1ea046-83c6-4b19-a838-1d22458ea0da>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 021805d2-0fc6-49fa-9f93-2db0b3f26790
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 021805d2-0fc6-49fa-9f93-2db0b3f26790
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> bcf9c15e-96fb-445c-887c-b27faa625554
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/bcf9c15e-96fb-445c-887c-b27faa625554>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 9b9c0f37-342a-4796-ba24-d8e7e5bce160
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    dimOpacity: false
+    seatTagAva: false
+    seatTagBen: false
+    seatTagCal: false
+    seatTagMe: false
+    selectedOutlineColor: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - seatTagMe: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      seatTagAva: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      seatTagBen: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      seatTagCal: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      dimOpacity: 0.400000
+      selectedOutlineColor: !<Vec4> {x: 0.600000, y: 0.950000, z: 1.000000, w: 1.000000}
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input SceneObject seatTagMe {\"hint\":\"Scene root of the 'Me' seat tag. Falls back to a scene search for SeatTagMe.\"}"
+    - "// @input SceneObject seatTagAva {\"hint\":\"Scene root of the 'Ava' seat tag. Falls back to a scene search for SeatTagAva.\"}"
+    - "// @input SceneObject seatTagBen {\"hint\":\"Scene root of the 'Ben' seat tag. Falls back to a scene search for SeatTagBen.\"}"
+    - "// @input SceneObject seatTagCal {\"hint\":\"Scene root of the 'Cal' seat tag. Falls back to a scene search for SeatTagCal.\"}"
+    - '// @input float dimOpacity = 0.65 {"hint":"Brightness of a tag whose seat is not the active one (1 = full).", "widget":"slider", "min":0, "max":1, "step":0.05}'
+    - '// @input vec4 selectedOutlineColor = {0.6,0.95,1,1} {"hint":"Outline colour of the selected seat tag. Keep it light: the display is additive.", "widget":"color"}'

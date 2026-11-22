@@ -1,0 +1,294 @@
+{
+  "step": "scripts",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "OPEN, not fixable in script files: verify-scripts.js still reports 1 error, orphan-icon remove.png. The icon is on disk but the ui step deliberately left BtnMinusOne text-only so the -1/+1 pair matches (add.png failed to import). No script requires it. Resolve by dropping remove.png from the manifest/imported list or by having ui use it; scripts may not edit UI files.",
+    "Reconcile against .clad/steps/ui.json and the shipped modules: all 14 methods and 8 events Main uses match the plan ui_api exactly (PublicApi<T> with .add). No signature changes, no adaptation needed. setupUI.getTurnLength() exists but is not called by Main.",
+    "Now chip settled: TableTurnControlStripUI.applyChip composes ['now:', name, text].join(' '), so Main passing name = 'Ava' and text = clockText ('0:24' | 'paused' | 'time') reads 'now: Ava 0:24' / 'now: Ava paused' / 'now: Ava time' exactly once. No code change. nowChipText() in TableTurnState.ts stays exported as a test-readable formatter but is not passed to the UI.",
+    "Seat timer poses duplicated in TableTurnTableLabelsUI.ts (SEAT_TIMER_POSES) agree with TableTurnSceneContracts.ts SEAT_POSES for all four seats (positions and yaw 40/30/0/-30). No mismatch. The duplication itself remains a drift risk owned by the ui step.",
+    "setTimerVisible toggles .enabled on every direct child of TimerRingRoot, including the TimerRing mesh wrapper wired as timerRingMesh. TableTurnSeatVisuals never writes .enabled on timerRingMesh or roundDiscMesh (only material colour, and local scale/position of the ring wrapper while amber), so the two do not fight. The only .enabled it writes is on SeatGlow, which no UI module touches.",
+    "UI colour constants differ slightly from Main's defaults in one place: UI AMBER is (1.0, 0.69, 0.2), Main amberColor default is (1.0, 0.7, 0.2). Visually negligible; left as is.",
+    "setupUI.setTurnLength does not emit onTurnLengthChanged (per its doc comment), so Main's setTurnLengthSeconds cannot loop.",
+    "Main does not call setupUI.getTurnLength(): the state is the source of truth for turn length (fed by onTurnLengthChanged and setTurnLengthSeconds), which keeps the LEAF surface deterministic.",
+    "Audio tracks are @input AudioTrackAsset on Main (plan exposure: 'three audio tracks'), marked @allowUndefined. The AudioComponents are created in code by TableTurnAudioController: the spatial chime reuses an AudioComponent on SeatAudioAnchor if the bootstrap authored one, else creates it; ScorePop and RoundTick get one AudioComponent each on TableTurnRoot. The bootstrap therefore only needs to wire the three tracks.",
+    "chimeCount lives in TableTurnState and increments when the timer first reaches zero in a turn, so it is deterministic even when the chime track is unwired.",
+    "TableTurnState decisions beyond the plan: addScore with delta 0 or a non-finite delta is a no-op; a non-finite amberThresholdSec or seatSelectSec falls back to 0.",
+    "The amber pulse scales the TimerRing mesh wrapper (never TimerRingRoot) and keeps the visual centre fixed by computing the pivot from the runtime world AABB, since the GLB is base-origin (centre offset 6 cm). Falls back to scaling about the origin if the AABB is degenerate.",
+    "Mesh cross-check against .clad/steps/mesh.json: all four aabb_cm equal target_size_cm, all grounded, animation_available false. No drift. No colliders or scale are set by scripts.",
+    "debugColliders walks every scene root from OnStartEvent (authored roots are siblings of TableTurnRoot at the scene root, not its children).",
+    "verify-scripts.js warn file-size: UIKitHelpers.ts is 832 lines with no size reason in its header. Owned by the ui step; not edited.",
+    "wiring_manifest has no published schema in references/step-result-protocol.md; its shape follows the field names in the step instructions. Object ids come from .clad/steps/skeleton.json. seatTagsUI and tableLabelsUI hosts are whatever always-enabled object bootstrap-ui attached those modules to (never a direct child of TimerRingRoot).",
+    "Type-check only: final RecompileTypeScriptTool returned succeeded for the whole project. Nothing was run in the preview by this step (Main is not attached or wired yet), so runtime behaviour, tinting via mainPass.baseColor and spatial audio are unverified until bootstrap-scripts runs."
+  ],
+  "retries": 1,
+  "scripts": [
+    {
+      "path": "Assets/Scripts/TableTurnMain.ts",
+      "role": "entry",
+      "inputs": [
+        {
+          "name": "defaultTurnLengthSec",
+          "type": "number"
+        },
+        {
+          "name": "amberThresholdSec",
+          "type": "number"
+        },
+        {
+          "name": "seatSelectSec",
+          "type": "number"
+        },
+        {
+          "name": "roundFlashSec",
+          "type": "number"
+        },
+        {
+          "name": "glowColor",
+          "type": "vec4"
+        },
+        {
+          "name": "amberColor",
+          "type": "vec4"
+        },
+        {
+          "name": "redColor",
+          "type": "vec4"
+        },
+        {
+          "name": "debugColliders",
+          "type": "boolean"
+        },
+        {
+          "name": "setupUI",
+          "type": "TableTurnSetupUI"
+        },
+        {
+          "name": "controlStripUI",
+          "type": "TableTurnControlStripUI"
+        },
+        {
+          "name": "seatTagsUI",
+          "type": "TableTurnSeatTagsUI"
+        },
+        {
+          "name": "tableLabelsUI",
+          "type": "TableTurnTableLabelsUI"
+        },
+        {
+          "name": "seatGlow",
+          "type": "SceneObject"
+        },
+        {
+          "name": "timerRingMesh",
+          "type": "SceneObject"
+        },
+        {
+          "name": "roundDiscMesh",
+          "type": "SceneObject"
+        },
+        {
+          "name": "seatAudioAnchor",
+          "type": "SceneObject"
+        },
+        {
+          "name": "timeUpChimeTrack",
+          "type": "AudioTrackAsset"
+        },
+        {
+          "name": "roundTickTrack",
+          "type": "AudioTrackAsset"
+        },
+        {
+          "name": "scorePopTrack",
+          "type": "AudioTrackAsset"
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scripts/TableTurnState.ts",
+      "role": "state (plain class, rules engine and text formatters)",
+      "inputs": []
+    },
+    {
+      "path": "Assets/Scripts/TableTurnSceneContracts.ts",
+      "role": "constants and shared types",
+      "inputs": []
+    },
+    {
+      "path": "Assets/Scripts/TableTurnSeatVisuals.ts",
+      "role": "controller (plain class: glow, ring tint and pulse, round disc flash)",
+      "inputs": []
+    },
+    {
+      "path": "Assets/Scripts/TableTurnAudioController.ts",
+      "role": "audio (plain class: pop, tick, spatial chime)",
+      "inputs": []
+    }
+  ],
+  "recompile_status": "ok",
+  "lifecycle_gate": "passed",
+  "fanout": {
+    "files_total": 5,
+    "files_delegated": 3,
+    "spawn_messages": 1,
+    "inline_files": [
+      "Assets/Scripts/TableTurnSceneContracts.ts",
+      "Assets/Scripts/TableTurnMain.ts"
+    ]
+  },
+  "animation_gated": [],
+  "aabb_applied": true,
+  "main_public_api": [
+    "getState(): TableTurnSnapshot { phase, activeSeat, selectedSeat, round, scores, turnLengthSec, secondsLeft, paused, timerState, chimeCount }",
+    "setTurnLengthSeconds(seconds: number): void",
+    "advanceTimeForTest(seconds: number): void"
+  ],
+  "wiring_manifest": {
+    "attach": [
+      {
+        "script": "Assets/Scripts/TableTurnMain.ts",
+        "class": "TableTurnMain",
+        "target": "TableTurnRoot",
+        "target_id": "c396f1ac-a702-4cf0-9e03-4047443b169b",
+        "create_child": null
+      }
+    ],
+    "audio_components": [],
+    "audio_note": "No AudioComponent needs authoring. TableTurnAudioController creates them at runtime (spatial chime on SeatAudioAnchor, pop and tick on TableTurnRoot). If one is authored on SeatAudioAnchor it is reused.",
+    "wires": [
+      {
+        "script": "TableTurnMain",
+        "input": "setupUI",
+        "kind": "script_ref",
+        "target_class": "TableTurnSetupUI",
+        "target_object": "SetupPanelRoot"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "controlStripUI",
+        "kind": "script_ref",
+        "target_class": "TableTurnControlStripUI",
+        "target_object": "ControlStripRoot"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "seatTagsUI",
+        "kind": "script_ref",
+        "target_class": "TableTurnSeatTagsUI",
+        "target_object": "resolve from bootstrap-ui payload: the always-enabled object carrying this module (not a direct child of TimerRingRoot)"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "tableLabelsUI",
+        "kind": "script_ref",
+        "target_class": "TableTurnTableLabelsUI",
+        "target_object": "resolve from bootstrap-ui payload: the always-enabled object carrying this module (not a direct child of TimerRingRoot)"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "seatGlow",
+        "kind": "scene_object",
+        "target_object": "SeatGlow",
+        "target_id": "70bc6c73-317c-48d4-bfd8-88b2e0ee8b2b"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "timerRingMesh",
+        "kind": "scene_object",
+        "target_object": "TimerRingRoot/TimerRing",
+        "target_id": "285b01d4-a178-49c5-aebf-e627a2cdfbdb"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "roundDiscMesh",
+        "kind": "scene_object",
+        "target_object": "RoundDiscRoot/RoundDisc",
+        "target_id": "48af8e37-0ce1-4ebd-bb9d-e2c5d2c813e2"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "seatAudioAnchor",
+        "kind": "scene_object",
+        "target_object": "SeatAudioAnchor",
+        "target_id": "4b6cc4ab-eb6c-435f-8614-f46b19e533a8"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "timeUpChimeTrack",
+        "kind": "asset",
+        "asset_path": "Assets/GeneratedSFX/TimeUpChime.wav"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "roundTickTrack",
+        "kind": "asset",
+        "asset_path": "Assets/GeneratedSFX/RoundTick.wav"
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "scorePopTrack",
+        "kind": "asset",
+        "asset_path": "Assets/GeneratedSFX/ScorePop.wav"
+      }
+    ],
+    "explicit_defaults": [
+      {
+        "script": "TableTurnMain",
+        "input": "defaultTurnLengthSec",
+        "value": 60
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "amberThresholdSec",
+        "value": 10
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "seatSelectSec",
+        "value": 5
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "roundFlashSec",
+        "value": 2
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "glowColor",
+        "value": [
+          1.0,
+          0.86,
+          0.55,
+          1.0
+        ]
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "amberColor",
+        "value": [
+          1.0,
+          0.7,
+          0.2,
+          1.0
+        ]
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "redColor",
+        "value": [
+          1.0,
+          0.36,
+          0.3,
+          1.0
+        ]
+      },
+      {
+        "script": "TableTurnMain",
+        "input": "debugColliders",
+        "value": false
+      }
+    ],
+    "explicit_defaults_note": "All in-code defaults are literals (none is an imported constant); values are listed so the bootstrap can write them without reading source."
+  }
+}

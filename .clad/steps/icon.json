@@ -1,0 +1,23 @@
+{
+  "step": "icon",
+  "status": "partial",
+  "errors": [
+    "IconSelector returned success for 'undo' (assetId 604af9ea-d2c2-42c8-b903-83bb53e4486e) but Assets/Icons/undo.png and its .meta are not on disk, before and after one retry.",
+    "IconSelector returned success for 'add' (assetId fa8784e1-392b-4a05-a6cc-55cb2dca36d1) but Assets/Icons/add.png and its .meta are not on disk, before and after one retry."
+  ],
+  "deviations": [
+    "The first six IconSelector calls were issued concurrently in one tool block rather than strictly one after another; the two icons that did not land on disk were among them. The retry for those two was issued sequentially and returned the same assetIds without producing files.",
+    "The tool applied fill:true as its default (the skill text says fill:false); no appearance overrides were passed, so filenames are unsuffixed."
+  ],
+  "retries": 1,
+  "imported": [
+    { "name": "remove", "path": "Assets/Icons/remove.png", "bytes": 6916 },
+    { "name": "skip_next", "path": "Assets/Icons/skip_next.png", "bytes": 11777 },
+    { "name": "play_arrow", "path": "Assets/Icons/play_arrow.png", "bytes": 10891 },
+    { "name": "timer", "path": "Assets/Icons/timer.png", "bytes": 16332 }
+  ],
+  "failed_icons": [
+    { "name": "undo", "reason": "Tool reported success, no file on disk after one retry. Do not requireAsset it; use a text-only button." },
+    { "name": "add", "reason": "Tool reported success, no file on disk after one retry. Do not requireAsset it; use a text-only button." }
+  ]
+}

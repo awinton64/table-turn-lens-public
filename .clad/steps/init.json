@@ -1,0 +1,16 @@
+{
+  "step": "init",
+  "status": "success",
+  "errors": [],
+  "deviations": [
+    "EXPECT_PROJECT guard filled with the supplied project path without a realpath check (the first compound shell probe was denied); the guard matched Lens Studio's reported path exactly.",
+    "Preview Device reported OK from the absence of errors.preview; the setup script does not return the device name, so OK versus FIXED cannot be distinguished."
+  ],
+  "retries": 0,
+  "project_ready": true,
+  "project_path": "<project>/table-turn-lens.esproj",
+  "sik_installed": true,
+  "uikit_installed": true,
+  "blockers": [],
+  "packages_installed": []
+}

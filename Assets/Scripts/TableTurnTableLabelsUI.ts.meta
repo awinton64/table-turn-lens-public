@@ -1,0 +1,50 @@
+- !<AssetImportMetadata/3843ebbb-65dd-4ff1-8979-9f6203f319a6>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> a0a63615-83a4-44e2-a300-7d6ea073bd54
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> a0a63615-83a4-44e2-a300-7d6ea073bd54
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> c441a76e-b9ee-4013-848f-219e82b6d246
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/c441a76e-b9ee-4013-848f-219e82b6d246>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 699e482e-60f7-4135-988f-36a10d7b06c1
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    roundDiscRoot: false
+    timerRingRoot: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - timerRingRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      roundDiscRoot: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - '// @input SceneObject timerRingRoot {"hint":"Scene-authored TimerRingRoot. Falls back to a name search when unset."}'
+    - '// @input SceneObject roundDiscRoot {"hint":"Scene-authored RoundDiscRoot. Falls back to a name search when unset."}'

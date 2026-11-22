@@ -1,0 +1,113 @@
+{
+  "step": "skeleton",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Apply 1 failed to resolve two of the four prefabs by path ('Prefab not found: @asset:GeneratedMeshes/CardTable.glb' and RoundDisc.glb) while the other two resolved; apply 2 created only those two mesh children by asset id (@id:). No duplicates, nothing partially created twice.",
+    "The mesh step had already overwritten the four GLB paths with the final primitive meshes (mesh.json: same AABB, same base-origin convention, rebind.performed=false because no instances existed yet). Instances here are therefore already the final GLBs; no re-bind is needed unless the GLBs are regenerated.",
+    "All unit roots are at the scene root, as plan.layout_frame states ('All authored roots are parented at the scene root, local == world'). TableTurnRoot is an empty identity object at the origin (Main attaches there); it has no children.",
+    "Root name and mesh name differ for three units, so the plain <Name> wrapper sits under the unit root: SeatGlow/SeatGlowStrip/SeatGlowStripMesh, TimerRingRoot/TimerRing/TimerRingMesh, RoundDiscRoot/RoundDisc/RoundDiscMesh. For CardTable the unit root is the wrapper: CardTable/CardTableMesh.",
+    "TimerRing and RoundDisc GLBs are base-origin (min-Y = 0) while the plan anchors them at the visual centre, so their wrappers carry a local offset of -6 cm and -4 cm in Y under the unit root (plan anchor_convention). Measured bounds confirm the centres land on the planned positions.",
+    "RoundDisc wrapper has local yaw 180 so the GLB's -Z front (raised rim) faces the wearer; the unit root keeps the plan rotation (-20, 0) so label text added on the root still fronts +Z. TimerRing wrapper is left at identity (annulus is symmetric front to back).",
+    "SeatAudioAnchor (empty, no components) was created at its planned pose as a structure-only anchor; bootstrap adds the AudioComponent.",
+    "SeatGlow and TimerRingRoot are left enabled at the seat 0 pose for early visibility; the plan hides them before Start game, which scripts own.",
+    "In the single runtime capture the table, the glow strip on the near edge and the round disc are clearly visible; the timer ring is overlapped by the simulated hand mesh from that angle, so its placement is confirmed by runtime bounds rather than by eye.",
+    "Project not saved and no git commands run, as instructed."
+  ],
+  "retries": 1,
+  "applies_used": 2,
+  "apply_errors": [
+    "apply 1: Prefab not found: @asset:GeneratedMeshes/CardTable.glb ($temp:tableMesh)",
+    "apply 1: Prefab not found: @asset:GeneratedMeshes/RoundDisc.glb ($temp:discMesh)"
+  ],
+  "created_roots": [
+    "TableTurnRoot",
+    "CardTable",
+    "SeatGlow",
+    "TimerRingRoot",
+    "RoundDiscRoot",
+    "SeatAudioAnchor"
+  ],
+  "instantiated": [
+    {
+      "mesh": "<project>/Assets/GeneratedMeshes/CardTable.glb",
+      "object_name": "CardTableMesh",
+      "position_cm": [0, -120, -70],
+      "count": 1,
+      "unit_root": "CardTable",
+      "unit_root_world_position_cm": [0, -120, -70],
+      "unit_root_rotation_deg": [0, 0, 0],
+      "wrapper": "CardTable",
+      "wrapper_id": "9bb5d2df-1de9-4fea-b7de-3e946562dfd7",
+      "wrapper_parent": null,
+      "wrapper_local_position_cm": [0, -120, -70],
+      "wrapper_local_rotation_deg": [0, 0, 0],
+      "mesh_object_id": "afe95795-4b27-4821-8bda-43248fcadc22",
+      "mesh_local_position_cm": [0, 0, 0],
+      "mesh_local_scale": [100, 100, 100],
+      "runtime_bounds_cm": { "min": [-45, -120, -115], "max": [45, -45, -25] }
+    },
+    {
+      "mesh": "<project>/Assets/GeneratedMeshes/SeatGlowStrip.glb",
+      "object_name": "SeatGlowStripMesh",
+      "position_cm": [0, -45, -28.5],
+      "count": 1,
+      "unit_root": "SeatGlow",
+      "unit_root_id": "70bc6c73-317c-48d4-bfd8-88b2e0ee8b2b",
+      "unit_root_world_position_cm": [0, -45, -28.5],
+      "unit_root_rotation_deg": [0, 0, 0],
+      "wrapper": "SeatGlowStrip",
+      "wrapper_id": "8f6de12e-47f6-427f-aaff-6327b88b03c7",
+      "wrapper_parent": "SeatGlow",
+      "wrapper_local_position_cm": [0, 0, 0],
+      "wrapper_local_rotation_deg": [0, 0, 0],
+      "mesh_object_id": "a7fc6ae7-0548-4d15-abdf-e63122f8e04b",
+      "mesh_local_position_cm": [0, 0, 0],
+      "mesh_local_scale": [100, 100, 100],
+      "runtime_bounds_cm": { "min": [-40, -45, -31], "max": [40, -44.5, -26] }
+    },
+    {
+      "mesh": "<project>/Assets/GeneratedMeshes/TimerRing.glb",
+      "object_name": "TimerRingMesh",
+      "position_cm": [-26, -30, -29],
+      "count": 1,
+      "unit_root": "TimerRingRoot",
+      "unit_root_id": "c72ba8fe-a53d-4408-82e5-9e3094cca84a",
+      "unit_root_world_position_cm": [-26, -30, -29],
+      "unit_root_rotation_deg": [0, 40, 0],
+      "wrapper": "TimerRing",
+      "wrapper_id": "285b01d4-a178-49c5-aebf-e627a2cdfbdb",
+      "wrapper_parent": "TimerRingRoot",
+      "wrapper_local_position_cm": [0, -6, 0],
+      "wrapper_local_rotation_deg": [0, 0, 0],
+      "mesh_object_id": "3cb62685-0db4-479f-a263-bf95438ce561",
+      "mesh_local_position_cm": [0, 0, 0],
+      "mesh_local_scale": [100, 100, 100],
+      "runtime_bounds_cm": { "min": [-30.92, -36, -33.24], "max": [-21.08, -24, -24.76] }
+    },
+    {
+      "mesh": "<project>/Assets/GeneratedMeshes/RoundDisc.glb",
+      "object_name": "RoundDiscMesh",
+      "position_cm": [0, -41, -70],
+      "count": 1,
+      "unit_root": "RoundDiscRoot",
+      "unit_root_id": "35d75efd-d236-4d1f-9d94-a5f1c43e1488",
+      "unit_root_world_position_cm": [0, -41, -70],
+      "unit_root_rotation_deg": [-20, 0, 0],
+      "wrapper": "RoundDisc",
+      "wrapper_id": "48af8e37-0ce1-4ebd-bb9d-e2c5d2c813e2",
+      "wrapper_parent": "RoundDiscRoot",
+      "wrapper_local_position_cm": [0, -4, 0],
+      "wrapper_local_rotation_deg": [0, 180, 0],
+      "mesh_object_id": "f396b572-f623-4357-bf15-fd5ddfb24d65",
+      "mesh_local_position_cm": [0, 0, 0],
+      "mesh_local_scale": [100, 100, 100],
+      "runtime_bounds_cm": { "min": [-4, -44.9, -71.74], "max": [4, -37.1, -68.26] }
+    }
+  ],
+  "anchors": [
+    { "object_name": "SeatAudioAnchor", "id": "4b6cc4ab-eb6c-435f-8614-f46b19e533a8", "parent": null, "position_cm": [0, -40, -25] },
+    { "object_name": "TableTurnRoot", "id": "c396f1ac-a702-4cf0-9e03-4047443b169b", "parent": null, "position_cm": [0, 0, 0] }
+  ],
+  "visible_confirmed": true
+}

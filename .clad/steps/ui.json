@@ -1,0 +1,70 @@
+{
+  "step": "ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "Runtime not verified in this step: the surface roots do not exist yet and no module is attached (bootstrap-ui owns that), so no preview capture, log run or interaction check was possible. Type-check only: RecompileTypeScriptTool returned succeeded for the whole project after all four modules landed.",
+    "Depth separation and Canvas placement were applied by construction (Canvas on each surface host, one +Z content lift); no frame was inspected for z-fighting.",
+    "UIKitHelpers.ts: version gate passed (UIKit 4.0.0, InteractionKit 4.0.0 installed; helper header stamps 'LS 5.25', active is 5.25.0.26111423, treated as a match at the precision stamped). A Bash copy was denied by the permission system, so the file was written with the Write tool as a transcription of the checked-in snapshot rather than a byte copy; it compiles, but it was not diffed against the original.",
+    "ListInstalledPackagesTool returned five packages all named 'package' at 4.0.0; the per-package versions below rest on all five being 4.0.0 and on the package folders present in Packages/.",
+    "No UIKit Frame anywhere (plan note: Frame margins would inflate brief sizes). Backings are RoundedRectangle with a faint warm fill and soft outline; the control strip has no row backing.",
+    "Roots are scene-authored and never created by the modules: each resolves via an optional @input, then its own SceneObject by name, then a scene name search, and fails closed with a log line. Named interactable children are adopt-or-create under their root.",
+    "Attach constraints for bootstrap: TableTurnSetupUI on SetupPanelRoot and TableTurnControlStripUI on ControlStripRoot (each toggles root.enabled; the strip disables its root at the end of onAwake). TableTurnTableLabelsUI and TableTurnSeatTagsUI on any always-enabled object; TableLabels must NOT sit on a direct child of TimerRingRoot, because setTimerVisible toggles every direct child of TimerRingRoot (mesh included) instead of the root.",
+    "ControlStrip first-show init is unverified: its buttons and row layout initialise on the first showControlStrip() because the root is disabled in onAwake.",
+    "TableTurnSetupUI.onTurnLengthChanged also fires live during a slider drag (snapped to 15, deduped), not only on release. Slider tap-to-position is off (snapToTriggerPosition has no public setter). Under System3 the slider renders as a 20 x 2 cm fill bar with the knob hidden by the theme.",
+    "TableTurnTableLabelsUI puts a world-unit Canvas on the same object as each raw Text label (no ScreenTransform), wrapped in try/catch; if a label fails to render in preview, removing that Canvas is the first fix to try.",
+    "TableTurnSeatTagsUI sets every descendant of each tag root to the root's layer after building, which would also relayer any children bootstrap authors under a tag root. Dimming uses colour alpha, not RoundedRectangle.opacity.",
+    "Text sizes are explicit fitted values on the brief-fixed extents (e.g. Undo 28, Next turn 32 with a 1.1 cm icon, chip 42, timer digits 123, timer words 79, round 59.8); SetupUI kept the helper role defaults (48 / 39). Legibility and clipping at the authored distances need a preview check.",
+    "Seat timer poses are duplicated as constants inside TableTurnTableLabelsUI.ts (the scripts step's TableTurnSceneContracts.ts was being authored concurrently and is not imported)."
+  ],
+  "retries": 0,
+  "modules": [
+    {
+      "path": "Assets/Scripts/TableTurnSetupUI.ts",
+      "class_name": "TableTurnSetupUI",
+      "roots": ["SetupPanelRoot"],
+      "public_methods": ["showSetupPanel(): void", "hideSetupPanel(): void", "setTurnLength(seconds: number): void", "getTurnLength(): number"],
+      "events": ["onTurnLengthChanged: PublicApi<number>", "onStartGame: PublicApi<void>"],
+      "inputs": ["setupPanelRoot: SceneObject (optional)"],
+      "created_children": ["SetupBacking", "SetupTitle", "TurnLengthRow", "TurnLengthRow/TurnLengthReadout", "TurnLengthSlider", "BtnStartGame"],
+      "attach_to": "SetupPanelRoot"
+    },
+    {
+      "path": "Assets/Scripts/TableTurnControlStripUI.ts",
+      "class_name": "TableTurnControlStripUI",
+      "roots": ["ControlStripRoot"],
+      "public_methods": ["showControlStrip(): void", "hideControlStrip(): void", "setNowChip(name: string, text: string, state: 'normal'|'amber'|'red'|'paused'): void"],
+      "events": ["onUndo: PublicApi<void>", "onMinusOne: PublicApi<void>", "onPlusOne: PublicApi<void>", "onNextTurn: PublicApi<void>"],
+      "inputs": ["controlStripRoot: SceneObject (optional)"],
+      "created_children": ["BtnUndo", "BtnMinusOne", "BtnPlusOne", "BtnNextTurn", "NowChip", "NowChip/NowChipPlate", "NowChip/NowChipText"],
+      "attach_to": "ControlStripRoot"
+    },
+    {
+      "path": "Assets/Scripts/TableTurnSeatTagsUI.ts",
+      "class_name": "TableTurnSeatTagsUI",
+      "roots": ["SeatTagMe", "SeatTagAva", "SeatTagBen", "SeatTagCal"],
+      "public_methods": ["setScore(seat: number, value: number): void", "setTagState(seat: number, active: boolean, selected: boolean): void", "popScore(seat: number): void"],
+      "events": ["onSeatTagPinched: PublicApi<number>"],
+      "inputs": ["seatTagMe: SceneObject (optional)", "seatTagAva: SceneObject (optional)", "seatTagBen: SceneObject (optional)", "seatTagCal: SceneObject (optional)", "dimOpacity: number (0..1, default 0.4, <= 0 treated as 0.4)", "selectedOutlineColor: vec4 (default pale cyan, all-zero treated as default)"],
+      "created_children": ["Plate", "Content", "Content/Column", "Content/Column/DynamicText", "Content/Column/Item", "Content/Column/Item/ScoreText"],
+      "attach_to": "any always-enabled SceneObject; collider and Interactable are created on each tag root"
+    },
+    {
+      "path": "Assets/Scripts/TableTurnTableLabelsUI.ts",
+      "class_name": "TableTurnTableLabelsUI",
+      "roots": ["TimerRingRoot", "RoundDiscRoot"],
+      "public_methods": ["setTimerVisible(visible: boolean): void", "moveTimerToSeat(seat: number): void", "setTimerDisplay(text: string, state: 'normal'|'amber'|'red'|'paused'): void", "setRound(n: number): void", "flashRound(durationSec: number): void"],
+      "events": ["onTimerPinched: PublicApi<void>"],
+      "inputs": ["timerRingRoot: SceneObject (optional)", "roundDiscRoot: SceneObject (optional)"],
+      "created_children": ["TimerRingRoot/TimerLabel", "TimerRingRoot/TimerRingTarget", "RoundDiscRoot/RoundLabel"],
+      "attach_to": "any always-enabled SceneObject, never a direct child of TimerRingRoot"
+    }
+  ],
+  "helper_files": ["Assets/Scripts/UIKitHelpers.ts"],
+  "icons_used": ["Assets/Icons/timer.png", "Assets/Icons/play_arrow.png", "Assets/Icons/skip_next.png"],
+  "text_only_fallbacks": ["undo (BtnUndo, label 'Undo')", "add (BtnPlusOne, label '+1')", "remove (BtnMinusOne, label '-1', icon on disk but left unused so the score pair matches)"],
+  "ui_packages": {
+    "UIKit": {"installed_version": "4.0.0", "contract": "references/uikit-4.0.md", "imports_verified": true},
+    "InteractionKit": {"installed_version": "4.0.0"}
+  }
+}

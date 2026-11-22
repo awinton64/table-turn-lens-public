@@ -1,0 +1,48 @@
+{
+  "step": "bootstrap-ui",
+  "status": "ok",
+  "errors": [],
+  "deviations": [
+    "PROJECT NOT SAVED by this step. The step definition asks for a model.project.save() as the last action, but the spawn payload said 'Do not save the project (bootstrap-scripts saves)'. The more restrictive instruction was followed. The seven new objects exist only in the running editor session until bootstrap-scripts saves; if that half does not run, someone must save.",
+    "No @input wired (out of scope for this half). The spawn payload asked to wire the optional root inputs 'where you can'; left for bootstrap-scripts. All are optional with a name-search fallback, so the modules resolve their roots unwired. To wire: SetupPanelRoot.setupPanelRoot, ControlStripRoot.controlStripRoot, and on TableTurnUIHost: seatTagMe/seatTagAva/seatTagBen/seatTagCal (ScriptComponent#0, TableTurnSeatTagsUI) and timerRingRoot/roundDiscRoot (ScriptComponent#1, TableTurnTableLabelsUI). dimOpacity and selectedOutlineColor were left at their script defaults (0.4, pale cyan).",
+    "ThemeManager already existed as the first scene root (id e4cc465d-cc83-42cf-9600-a1d7f6590e11, scriptAsset Packages/UIKit.lspkg/Scripts/Themes/ThemeManager.ts, _theme = 'System3'). Reused and verified, not re-created; listed in created_roots because the contract expects it there.",
+    "TableTurnUIHost carries TWO ScriptComponents (TableTurnSeatTagsUI then TableTurnTableLabelsUI). Address them by component id or by @component:TableTurnUIHost/<ClassName>, not by a bare components.ScriptComponent path.",
+    "No ImageMaterial created: the only Component.Image / ImageMaterial.mat reference is inside UIKitHelpers.addIcon, and no TableTurn*UI module calls addIcon or requires the material. Icons are loaded as textures via requireAsset (timer.png, play_arrow.png, skip_next.png, all present in Assets/Icons).",
+    "CardTable translucency NOT changed (outside this step's material remit, which covers only materials the UI modules requireAsset). Diagnosis for whoever takes it: material CardTablePaleWarmGrey (id ce03b29a-ec03-4778-b41b-31d833ffd35a) is a sub-asset of GeneratedMeshes/CardTable.glb; baseColorFactor is already (0.86, 0.83, 0.78, 0.55), blendMode is PremultipliedAlphaAuto, depthWrite is true. So alpha was imported; the blend mode is what reads opaque. Untested likely fix: blendMode Normal with depthWrite false, or regenerate the GLB. Edits to a GLB sub-asset may not survive a re-import.",
+    "All six new surface roots are at the scene root (plan.layout_frame: local == world), appended after the skeleton roots, so they come after ThemeManager in root order. SetupPanelRoot and ControlStripRoot share the pose (14, -36, -28) rot (-45, -25, 0) by plan (mutually exclusive). Both are enabled at edit time; the strip module disables its own root in onAwake.",
+    "No runtime check in this step: no preview capture, no log run, no placement verification (bootstrap-scripts owns those). Structure, script attachment and transforms were confirmed by an edit-scene read-back only."
+  ],
+  "retries": 0,
+  "applies_used": 1,
+  "created_roots": [
+    "ThemeManager",
+    "SetupPanelRoot",
+    "ControlStripRoot",
+    "SeatTagMe",
+    "SeatTagAva",
+    "SeatTagBen",
+    "SeatTagCal",
+    "TableTurnRoot/TableTurnUIHost"
+  ],
+  "apply_errors": [
+    "apply 1 ($temp:tagMe, setTransform): 'transform.rotation did not take: requested (-20, 40, 0), reads (-20, 40, 0)'. False positive: the message itself shows matching values, and a scene-graphql read-back confirms SeatTagMe rotation (-20, 40, 0). Nothing to fix."
+  ],
+  "ui_components_attached": [
+    { "class_name": "TableTurnSetupUI", "script": "Assets/Scripts/TableTurnSetupUI.ts", "scene_object": "SetupPanelRoot", "scene_object_id": "94a92ff2-2076-44b7-9476-48ac5f928237", "component_id": "3951563b-b53c-4e09-a813-0085b4e387be" },
+    { "class_name": "TableTurnControlStripUI", "script": "Assets/Scripts/TableTurnControlStripUI.ts", "scene_object": "ControlStripRoot", "scene_object_id": "c41ff9e6-6032-463e-8eaa-373c0c4c4890", "component_id": "d79dbc0d-0550-4fbd-856a-e55ac2a82c28" },
+    { "class_name": "TableTurnSeatTagsUI", "script": "Assets/Scripts/TableTurnSeatTagsUI.ts", "scene_object": "TableTurnRoot/TableTurnUIHost", "scene_object_id": "8683ffe3-803e-42e2-a123-00f46561cb96", "component_id": "0345c123-a3aa-4ee0-b61b-4f2f310ad2aa" },
+    { "class_name": "TableTurnTableLabelsUI", "script": "Assets/Scripts/TableTurnTableLabelsUI.ts", "scene_object": "TableTurnRoot/TableTurnUIHost", "scene_object_id": "8683ffe3-803e-42e2-a123-00f46561cb96", "component_id": "0c68cdb6-92f9-4fdb-a497-17e0bda4e8d4" }
+  ],
+  "created_assets": [],
+  "screenshot_paths": [],
+  "root_ids": {
+    "ThemeManager": "e4cc465d-cc83-42cf-9600-a1d7f6590e11",
+    "SetupPanelRoot": "94a92ff2-2076-44b7-9476-48ac5f928237",
+    "ControlStripRoot": "c41ff9e6-6032-463e-8eaa-373c0c4c4890",
+    "SeatTagMe": "4bdc1e70-eb40-4815-8ab9-c207fab89512",
+    "SeatTagAva": "c5fd8ba5-a711-4167-a0ad-35848e8d70f7",
+    "SeatTagBen": "e55d8c18-87f1-4288-9e9f-9ae28eee106d",
+    "SeatTagCal": "74173aca-7027-4046-b676-c009d8adab7c",
+    "TableTurnUIHost": "8683ffe3-803e-42e2-a123-00f46561cb96"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "step": "proxy",
+  "status": "ok",
+  "errors": [],
+  "deviations": [],
+  "retries": 0,
+  "proxies": [
+    {
+      "name": "CardTable",
+      "path": "<project>/Assets/GeneratedMeshes/CardTable.glb",
+      "status": "ok",
+      "primitive": "box",
+      "target_size_cm": "90,75,90",
+      "aabb_cm": [90.0, 75.0, 90.0],
+      "grounded": true,
+      "replaced_by_step": "mesh"
+    },
+    {
+      "name": "SeatGlowStrip",
+      "path": "<project>/Assets/GeneratedMeshes/SeatGlowStrip.glb",
+      "status": "ok",
+      "primitive": "box",
+      "target_size_cm": "80,0.5,5",
+      "aabb_cm": [80.0, 0.5, 5.0],
+      "grounded": true,
+      "replaced_by_step": "mesh"
+    },
+    {
+      "name": "TimerRing",
+      "path": "<project>/Assets/GeneratedMeshes/TimerRing.glb",
+      "status": "ok",
+      "primitive": "box",
+      "target_size_cm": "12,12,1",
+      "aabb_cm": [12.0, 12.0, 1.0],
+      "grounded": true,
+      "replaced_by_step": "mesh"
+    },
+    {
+      "name": "RoundDisc",
+      "path": "<project>/Assets/GeneratedMeshes/RoundDisc.glb",
+      "status": "ok",
+      "primitive": "box",
+      "target_size_cm": "8,8,0.8",
+      "aabb_cm": [8.0, 8.0, 0.8],
+      "grounded": true,
+      "replaced_by_step": "mesh"
+    }
+  ]
+}
